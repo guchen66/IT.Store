@@ -1,0 +1,26 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:view="clr-namespace:IT.Store.Shell.Views"
+                    xmlns:vm="clr-namespace:IT.Store.Shell.ViewModels"
+                    xmlns:homeview="clr-namespace:IT.Store.Home.Views"
+                    xmlns:homevm="clr-namespace:IT.Store.Home.ViewModels">
+    <DataTemplate DataType="{x:Type vm:HeaderViewModel}">
+        <view:HeaderView />
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:SideViewModel}">
+        <view:SideView />
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:ContentViewModel}">
+        <view:ContentView />
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type homevm:ImageContentViewModel}">
+        <homeview:ImageContentView />
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type homevm:SoftDetailViewModel}">
+        <homeview:SoftDetailView />
+    </DataTemplate>
+</ResourceDictionary>

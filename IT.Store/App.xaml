@@ -1,0 +1,14 @@
+﻿<td:TangdaoApplication x:Class="IT.Store.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:IT.Store"
+             xmlns:td="clr-namespace:IT.Tangdao.Core;assembly=IT.Tangdao.Core">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/IT.Store;component/Assets/DataTemplates/VMDataTemplate.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/IT.Store;component/Assets/DataTemplates/FontTemplate.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+</td:TangdaoApplication>
