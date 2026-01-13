@@ -1,26 +1,39 @@
-﻿<UserControl x:Class="IT.Store.Home.Views.SoftDetailView"
-             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:local="clr-namespace:IT.Store.Home.Views"
-             mc:Ignorable="d"
-             d:DesignHeight="450" d:DesignWidth="800">
-    <!-- 横向排列的圆点指示器 -->
-    <ItemsControl ItemsSource="{Binding CurrentImage}">
+﻿<UserControl
+    x:Class="IT.Store.Home.Views.SoftDetailView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:IT.Store.Home.Views"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    d:DesignHeight="450"
+    d:DesignWidth="800"
+    mc:Ignorable="d">
+    <!--<StackPanel Orientation="Horizontal">
+        <RadioButton />
+        <RadioButton />
+        <RadioButton />
+        <RadioButton />
+        <RadioButton />
+        <RadioButton />
+        <RadioButton />
+    </StackPanel>-->
+
+    <ItemsControl
+        HorizontalAlignment="Center"
+        VerticalAlignment="Center"
+        DockPanel.Dock="Bottom"
+        ItemsSource="{Binding CurrentImage}">
+
         <ItemsControl.ItemsPanel>
             <ItemsPanelTemplate>
-                <!-- 使用 StackPanel 实现横向排列 -->
+
                 <StackPanel Orientation="Horizontal" />
             </ItemsPanelTemplate>
         </ItemsControl.ItemsPanel>
 
         <ItemsControl.ItemTemplate>
             <DataTemplate>
-                <!-- 每个圆点的样式 -->
-                <TextBlock Text="·"
-                      FontSize="30"
-                      Margin="5,0" />
+                <RadioButton GroupName="固定" IsChecked="{Binding IsSelected}" />
             </DataTemplate>
         </ItemsControl.ItemTemplate>
     </ItemsControl>

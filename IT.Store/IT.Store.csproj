@@ -10,6 +10,11 @@
 
   <ItemGroup>
     <None Remove="Assets\Font\iconfont.ttf" />
+    <None Remove="Assets\Images\Numbers\1.png" />
+    <None Remove="Assets\Images\Numbers\2.png" />
+    <None Remove="Assets\Images\Numbers\3.png" />
+    <None Remove="Assets\Images\Numbers\4.png" />
+    <None Remove="Assets\Images\Numbers\5.png" />
     <None Remove="Assets\Images\办公.png" />
     <None Remove="Assets\Images\图表.png" />
     <None Remove="Assets\Images\待办.png" />
@@ -46,6 +51,11 @@
   <ItemGroup>
     <Resource Include="Assets\DataTemplates\FontTemplate.xaml" />
     <Resource Include="Assets\Font\iconfont.ttf" />
+    <Resource Include="Assets\Images\Numbers\1.png" />
+    <Resource Include="Assets\Images\Numbers\2.png" />
+    <Resource Include="Assets\Images\Numbers\3.png" />
+    <Resource Include="Assets\Images\Numbers\4.png" />
+    <Resource Include="Assets\Images\Numbers\5.png" />
     <Resource Include="Assets\Images\办公.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>

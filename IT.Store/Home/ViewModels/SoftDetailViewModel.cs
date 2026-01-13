@@ -21,10 +21,6 @@ namespace IT.Store.Home.ViewModels
 
         public SoftDetailViewModel()
         {
-            CurrentImage.Add(new SelectedImageEntry() { Content = "。" });
-            CurrentImage.Add(new SelectedImageEntry() { Content = "。" });
-            CurrentImage.Add(new SelectedImageEntry() { Content = "。" });
-            CurrentImage.Add(new SelectedImageEntry() { Content = "。" });
         }
     }
 }
