@@ -1,4 +1,6 @@
-﻿using IT.Tangdao.Core.Mvvm;
+﻿using IT.Tangdao.Core.Abstractions;
+using IT.Tangdao.Core.Abstractions.Navigation;
+using IT.Tangdao.Core.Mvvm;
 using Shared.Models.Content;
 using System;
 using System.Collections.Generic;
@@ -9,17 +11,21 @@ using System.Threading.Tasks;
 
 namespace IT.Store.Home.ViewModels
 {
-    public class SoftDetailViewModel : DaoViewModelBase
+    public class SoftDetailViewModel : DaoViewModelBase, ITangdaoPage
     {
-        private ObservableCollection<SelectedImageEntry> _currentImage;
-
-        public ObservableCollection<SelectedImageEntry> CurrentImage
+        public SoftDetailViewModel()
         {
-            get => _currentImage ?? (_currentImage = new ObservableCollection<SelectedImageEntry>());
-            set => SetProperty(ref _currentImage, value);
         }
 
-        public SoftDetailViewModel()
+        public string PageTitle => "1";
+
+        public bool CanNavigateAway() => true;
+
+        public void OnNavigatedFrom()
+        {
+        }
+
+        public void OnNavigatedTo(ITangdaoParameter parameter = null)
         {
         }
     }

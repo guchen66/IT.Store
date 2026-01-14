@@ -5,6 +5,7 @@ using IT.Store.Shell.Views;
 using IT.Store.ViewModels;
 using IT.Store.Views;
 using IT.Tangdao.Core;
+using IT.Tangdao.Core.Abstractions.Navigation;
 using IT.Tangdao.Core.Extensions;
 using IT.Tangdao.Core.Ioc;
 using System;
@@ -33,9 +34,15 @@ namespace IT.Store.Modbus
             container.AddTangdaoSingleton<ContentViewModel>();
 
             container.AddTangdaoSingleton<ImageContentView>();
-            container.AddTangdaoSingleton<ImageContentViewModel>();
             container.AddTangdaoSingleton<SoftDetailView>();
-            container.AddTangdaoSingleton<SoftDetailViewModel>();
+            container.AddTangdaoTransientFactory<ITangdaoRouterResolver>(provider =>
+            {
+                return new TangdaoRouterResolver(entry => provider.GetService(entry.RegisterType) as ITangdaoPage);
+            });
+
+            container.AddKeyedSingleton<ITangdaoPage, AgentBusinessViewModel>("AgentBusinessViewModel");
+            container.AddKeyedSingleton<ITangdaoPage, SoftDetailViewModel>("SoftDetailViewModel");
+            container.AddKeyedSingleton<ITangdaoPage, ImageContentViewModel>("ImageContentViewModel");
         }
     }
 }

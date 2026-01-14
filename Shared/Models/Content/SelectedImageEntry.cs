@@ -10,6 +10,7 @@ namespace Shared.Models.Content
 {
     public class SelectedImageEntry : DaoViewModelBase
     {
+        public int Index { get; set; }
         private bool _isSelected;
 
         public bool IsSelected

@@ -20,7 +20,7 @@
             <DockPanel LastChildFill="True">
                 <Button
                     Margin="3"
-                    Command="{Binding DataContext.RemoveSearchCommand,RelativeSource={RelativeSource AncestorType=UserControl}}"
+                    Command="{Binding DataContext.RemoveSearchCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                     CommandParameter="{Binding}"
                     Content="X"
                     DockPanel.Dock="Right" />
@@ -37,47 +37,66 @@
             <i:InvokeCommandAction Command="{Binding DragMoveCommand}" CommandParameter="{Binding ElementName=headerView}" />
         </i:EventTrigger>
     </i:Interaction.Triggers>
-    <StackPanel
-        x:Name="firstStackPanel"
-        HorizontalAlignment="Center"
-        VerticalAlignment="Center"
-        Orientation="Horizontal">
-        <TextBox
-            x:Name="CurrentTextBox"
-            Width="200"
-            Height="40"
-            Text="{Binding SearchContent}"  VerticalContentAlignment="Center">
-            <i:Interaction.Triggers>
-                <i:EventTrigger EventName="GotFocus">
-                    <i:InvokeCommandAction Command="{Binding GotFocusCommand}" CommandParameter="{Binding SearchContent}" />
-                </i:EventTrigger>
-                <i:EventTrigger EventName="LostFocus">
-                    <i:InvokeCommandAction Command="{Binding LostFocusCommand}" CommandParameter="{Binding ElementName=DropDownPopup}" />
-                </i:EventTrigger>
-            </i:Interaction.Triggers>
-        </TextBox>
-        <Popup
-            x:Name="DropDownPopup"
-            Width="200"
-            AllowsTransparency="True"
-            PopupAnimation="Slide"
-            IsOpen="{Binding IsOpen}"
-            Placement="Bottom"
-            PlacementTarget="{Binding ElementName=CurrentTextBox}"
-            StaysOpen="False">
-            <Border
-                Padding="5"
-                Background="#FFF0F0F0"
-                BorderBrush="Wheat"
-                BorderThickness="1">
-                <ListBox ItemTemplate="{StaticResource SearchTemplate}" ItemsSource="{Binding SearchList}" HorizontalContentAlignment="Stretch" />
-            </Border>
-        </Popup>
 
-        <Button
-            Width="80"
-            Height="40" Margin="15 0 0 0" Content="搜索"
-            Command="{Binding SearchCommand}"
-            CommandParameter="{Binding SearchContent}" />
-    </StackPanel>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="50" />
+            <ColumnDefinition />
+        </Grid.ColumnDefinitions>
+
+        <TextBlock Grid.Column="0"
+            Margin="0"
+            HorizontalAlignment="Left" VerticalAlignment="Center"
+            Style="{StaticResource IconSwitchLeft}"  Visibility="Collapsed" />
+        <StackPanel Grid.Column="1"
+            x:Name="firstStackPanel"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            Orientation="Horizontal">
+
+            <TextBox
+                x:Name="CurrentTextBox"
+                Width="200"
+                Height="40"
+                VerticalContentAlignment="Center"
+                Text="{Binding SearchContent}">
+                <i:Interaction.Triggers>
+                    <i:EventTrigger EventName="GotFocus">
+                        <i:InvokeCommandAction Command="{Binding GotFocusCommand}" CommandParameter="{Binding SearchContent}" />
+                    </i:EventTrigger>
+                    <i:EventTrigger EventName="LostFocus">
+                        <i:InvokeCommandAction Command="{Binding LostFocusCommand}" CommandParameter="{Binding ElementName=DropDownPopup}" />
+                    </i:EventTrigger>
+                </i:Interaction.Triggers>
+            </TextBox>
+            <Popup
+                x:Name="DropDownPopup"
+                Width="200"
+                AllowsTransparency="True"
+                IsOpen="{Binding IsOpen}"
+                Placement="Bottom"
+                PlacementTarget="{Binding ElementName=CurrentTextBox}"
+                PopupAnimation="Slide"
+                StaysOpen="False">
+                <Border
+                    Padding="5"
+                    Background="#FFF0F0F0"
+                    BorderBrush="Wheat"
+                    BorderThickness="1">
+                    <ListBox
+                        HorizontalContentAlignment="Stretch"
+                        ItemTemplate="{StaticResource SearchTemplate}"
+                        ItemsSource="{Binding SearchList}" />
+                </Border>
+            </Popup>
+
+            <Button
+                Width="80"
+                Height="40"
+                Margin="15,0,0,0"
+                Command="{Binding SearchCommand}"
+                CommandParameter="{Binding SearchContent}"
+                Content="搜索" />
+        </StackPanel>
+    </Grid>
 </UserControl>

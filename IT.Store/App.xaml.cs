@@ -1,9 +1,11 @@
-﻿using IT.Store.Shell.ViewModels;
+﻿using IT.Store.Home.ViewModels;
+using IT.Store.Shell.ViewModels;
 using IT.Store.Shell.Views;
 using IT.Store.Startup;
 using IT.Store.ViewModels;
 using IT.Store.Views;
 using IT.Tangdao.Core;
+using IT.Tangdao.Core.Abstractions.Navigation;
 using IT.Tangdao.Core.Configurations;
 using IT.Tangdao.Core.Extensions;
 using Shared.Globals;

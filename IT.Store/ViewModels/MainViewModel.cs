@@ -1,5 +1,7 @@
 ﻿using IT.Store.Shell.ViewModels;
 using IT.Tangdao.Core;
+using IT.Tangdao.Core.Abstractions.Contracts;
+using IT.Tangdao.Core.Abstractions.Navigation;
 using IT.Tangdao.Core.Extensions;
 using IT.Tangdao.Core.Mvvm;
 using System;
@@ -12,7 +14,7 @@ using System.Windows.Input;
 
 namespace IT.Store.ViewModels
 {
-    public class MainViewModel : DaoViewModelBase
+    public class MainViewModel : DaoViewModelBase, IViewReady
     {
         private string _title = "Hello Store";
 
@@ -44,6 +46,16 @@ namespace IT.Store.ViewModels
         {
             get => _contentViewModel ?? (_contentViewModel = TangdaoApplication.Provider.GetService<ContentViewModel>());
             set => SetProperty(ref _contentViewModel, value);
+        }
+
+        private ITangdaoRouter _tangdaoRouter;
+
+        public MainViewModel(ITangdaoRouter tangdaoRouter)
+        {
+        }
+
+        public void OnViewLoaded()
+        {
         }
     }
 }

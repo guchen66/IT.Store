@@ -20,7 +20,6 @@
         </Grid.ColumnDefinitions>
 
         <DockPanel Grid.Column="0">
-
             <TextBlock
                 Width="50"
                 DockPanel.Dock="Left"
@@ -56,12 +55,27 @@
                     <DataTemplate>
                         <RadioButton
                             Command="{Binding DataContext.SelectedCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                            CommandParameter="{Binding}"
                             GroupName="."
-                            IsChecked="{Binding IsSelected, Mode=OneWay}" CommandParameter="{Binding}" />
+                            IsChecked="{Binding IsSelected, Mode=OneWay}" />
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
-            <Image Source="{Binding Image}" Stretch="Uniform" />
+            <Border
+                x:Name="ImageWrapper"
+                Grid.Column="0"
+                ClipToBounds="True">
+                <Image
+                    x:Name="ImageContainer"
+                    Source="{Binding BitmapImage}"
+                    Stretch="Uniform">
+                    <i:Interaction.Triggers>
+                        <i:EventTrigger EventName="Loaded">
+                            <i:InvokeCommandAction Command="{Binding LoadedCommand}" CommandParameter="{Binding ElementName=ImageWrapper}" />
+                        </i:EventTrigger>
+                    </i:Interaction.Triggers>
+                </Image>
+            </Border>
         </DockPanel>
     </Grid>
 </UserControl>

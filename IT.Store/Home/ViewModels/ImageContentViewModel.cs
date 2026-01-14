@@ -1,4 +1,8 @@
-﻿using IT.Tangdao.Core.Abstractions.Loggers;
+﻿using IT.Store.Behaviors;
+using IT.Tangdao.Core.Abstractions;
+using IT.Tangdao.Core.Abstractions.Contracts;
+using IT.Tangdao.Core.Abstractions.Loggers;
+using IT.Tangdao.Core.Abstractions.Navigation;
 using IT.Tangdao.Core.Extensions;
 using IT.Tangdao.Core.Helpers;
 using IT.Tangdao.Core.Mvvm;
@@ -7,25 +11,31 @@ using Shared.Models.Content;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.DirectoryServices.ActiveDirectory;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media.Imaging;
 
 namespace IT.Store.Home.ViewModels
 {
-    public sealed class ImageContentViewModel : DaoViewModelBase
+    public sealed class ImageContentViewModel : DaoViewModelBase, ITangdaoPage
     {
         private readonly CircularBuffer<SelectedImageEntry> _buffer;
-        private BitmapImage _image = null!;
+        private BitmapImage _bitmapImage = null!;
 
-        public BitmapImage Image
+        public BitmapImage BitmapImage
         {
-            get => _image;
-            private set => SetProperty(ref _image, value);
+            get => _bitmapImage;
+            private set => SetProperty(ref _bitmapImage, value);
         }
+
+        private int _currentIndex = 0;
 
         private ObservableCollection<SelectedImageEntry> _currentImage;
 
@@ -36,44 +46,52 @@ namespace IT.Store.Home.ViewModels
         }
 
         private ITangdaoLogger Logger = TangdaoLogger.Get(typeof(ImageContentViewModel));
+        private ITangdaoRouter Router { get; set; }
 
-        public ImageContentViewModel()
+        public ImageContentViewModel(ITangdaoRouter router)
         {
+            Router = router;
             // 一次性扫描
             var folder = TangdaoPath.Instance.Solution()
                                     .Combine("Assets", "Images", "Numbers")
                                     .Build();
             var files = folder.EnumerateFiles("*.png");
-            CurrentImage = files.Select(path => new SelectedImageEntry() { IsSelected = false, ImagePath = path }).ToObservableCollection();
+            CurrentImage = files.Select((path, idx) => new SelectedImageEntry() { Index = idx, IsSelected = false, ImagePath = path }).ToObservableCollection();
 
             _buffer = new CircularBuffer<SelectedImageEntry>(CurrentImage);
 
             // 显示第一张
-            var first = _buffer.GetPrevious();
-            Console.WriteLine(CurrentImage.IndexOf(first));
-            UpdateSelection(first);
-            LoadImage(first);
+            //  var first = _buffer.GetNext();
+            //  UpdateSelection(first);
+            // LoadImage(first);
+
+            LoadImage(CurrentImage[0]);
+            UpdateSelection(CurrentImage[0]);
         }
 
         /* ========== 命令 ========== */
 
         public ICommand PrevCommand => this.Cmd(() =>
         {
-            var prev = _buffer.GetPrevious();
-            Console.WriteLine(CurrentImage.IndexOf(prev));
+            //var prev = _buffer.GetPrevious();
+            _currentIndex = (_currentIndex - 1 + CurrentImage.Count) % CurrentImage.Count;
+            var prev = CurrentImage[_currentIndex];
             LoadImage(prev);
             UpdateSelection(prev);
         });
 
         public ICommand NextCommand => this.Cmd(() =>
         {
-            var next = _buffer.GetNext();
+            //var next = _buffer.GetNext();
+            _currentIndex = (_currentIndex + 1) % CurrentImage.Count;
+            var next = CurrentImage[_currentIndex];
             LoadImage(next);
             UpdateSelection(next);
         });
 
         public ICommand SelectedCommand => this.Cmd<SelectedImageEntry>(entry =>
         {
+            _currentIndex = entry.Index;
             LoadImage(entry);
             UpdateSelection(entry);
         });
@@ -102,7 +120,43 @@ namespace IT.Store.Home.ViewModels
             src.UriSource = new Uri(entry.ImagePath.Value, UriKind.Absolute);
             src.CacheOption = BitmapCacheOption.OnLoad;   // 立刻解码，文件句柄可释放
             src.EndInit();
-            Image = src;
+            BitmapImage = src;
         }
+
+        public void OnNavigatedTo(ITangdaoParameter parameter = null)
+        {
+        }
+
+        public void OnNavigatedFrom()
+        {
+        }
+
+        public bool CanNavigateAway() => true;
+
+        public ICommand LoadedCommand => this.Cmd<object>(obj =>
+        {
+            if (obj is Border ImageWrapper)
+            {
+                var adornerLayer = AdornerLayer.GetAdornerLayer(ImageWrapper);
+                if (adornerLayer != null)
+                {
+                    // 检查是否已存在装饰器
+                    var existingAdorners = adornerLayer.GetAdorners(ImageWrapper);
+                    if (existingAdorners == null || existingAdorners.Length == 0)
+                    {
+                        // 创建并添加装饰器
+                        var adorner = new ImageAdorner(ImageWrapper);
+                        adornerLayer.Add(adorner);
+                    }
+                }
+            }
+        });
+
+        public ICommand ClickCommand => this.Cmd(() =>
+        {
+            Router.NavigateTo("AgentBusinessViewModel");
+        });
+
+        public string PageTitle => throw new NotImplementedException();
     }
 }

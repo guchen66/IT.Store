@@ -23,4 +23,8 @@
     <DataTemplate DataType="{x:Type homevm:SoftDetailViewModel}">
         <homeview:SoftDetailView />
     </DataTemplate>
+
+    <DataTemplate DataType="{x:Type homevm:AgentBusinessViewModel}">
+        <homeview:AgentBusinessView />
+    </DataTemplate>
 </ResourceDictionary>
